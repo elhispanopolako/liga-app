@@ -7,17 +7,18 @@ export function useMediaQuery(query: string) {
     });
 
     useEffect(() => {
-        const m = window.matchMedia(query);
-        const handler = () => setMatches(m.matches);
+        const mql = window.matchMedia(query);
 
-        handler();
-        // safari fallback
-        if ("addEventListener" in m) m.addEventListener("change", handler);
-        else m.addListener(handler);
+        const handler = (e: MediaQueryListEvent) => setMatches(e.matches);
+
+        // ustaw od razu
+        setMatches(mql.matches);
+
+        // nowoczesny API
+        mql.addEventListener("change", handler);
 
         return () => {
-            if ("removeEventListener" in m) m.removeEventListener("change", handler);
-            else m.removeListener(handler);
+            mql.removeEventListener("change", handler);
         };
     }, [query]);
 
